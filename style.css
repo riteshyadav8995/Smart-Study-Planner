@@ -1,0 +1,82 @@
+/* Custom styles to complement Tailwind */
+body{
+    font-family:'Inter', sans-serif;
+    background-color:#f0f4f8; /* Light blue-gray background */
+}
+
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Animation for modals */
+.modal-enter {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Style for completed tasks */
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Timeline specific styles */
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 100px repeat(30, 1fr); /* Subject column + 30 days */
+    gap: 2px;
+    padding-bottom: 20px;
+}
+.timeline-header {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 0;
+    position: sticky;
+    top: 0;
+    background-color: #f0f4f8;
+    z-index: 10;
+}
+.timeline-subject {
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 8px;
+    text-align: right;
+    border-right: 1px solid #d1d5db;
+    position: sticky;
+    left: 0;
+    background-color: #f0f4f8;
+    z-index: 10;
+}
+.timeline-task-bar {
+    grid-column-start: var(--start-day);
+    grid-column-end: span var(--duration);
+    background-color: var(--task-color, #3b82f6);
+    border-radius: 4px;
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.timeline-task-bar:hover {
+    filter: brightness(1.1);
+}
